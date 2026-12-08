@@ -1,6 +1,6 @@
 {
   "name": "tabby-tailscale",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "description": "Tabby Tailscale - lists Tailscale peers as SSH connection profiles in Tabby, grouped and filtered by regex rules on hostname/tags/online status, with configurable name labels",
   "keywords": [
     "tabby-plugin",
@@ -23,6 +23,7 @@
   "homepage": "https://github.com/enamentis/tabby-tailscale#readme",
   "scripts": {
     "build": "webpack",
+    "check:package": "node scripts/check-package.js",
     "prepublishOnly": "npm run build"
   },
   "devDependencies": {
@@ -31,13 +32,11 @@
     "webpack-cli": "^5.0.0",
     "ts-loader": "^9.0.0",
     "@angular/core": "9.1.13",
+    "@angular/common": "9.1.13",
+    "@angular/forms": "9.1.13",
+    "@ng-bootstrap/ng-bootstrap": "6.2.0",
     "tabby-core": "1.0.163",
     "tabby-ssh": "1.0.163",
-    "tabby-settings": "1.0.163",
-    "tabby-terminal": "1.0.163"
-  },
-  "peerDependencies": {
-    "tabby-core": "*",
-    "tabby-settings": "*"
+    "tabby-settings": "1.0.163"
   }
 }
