@@ -89,11 +89,21 @@ settings tab.
 ## Building from source
 
 ```bash
-npm install
+npm ci
 npm run build
 ```
 
 Output is written to `dist/index.js`. Copy `package.json` and `dist/` into tabby's plugin folder to test.
+
+To verify the published artifact installs cleanly (exactly one package, no
+Tabby/Angular dependencies), run:
+
+```bash
+npm run check:package
+```
+
+The script packs the plugin, installs the tarball into an empty temporary
+folder, and fails if the install resolves anything besides the plugin itself.
 
 ## License
 

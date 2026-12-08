@@ -27,10 +27,14 @@ jobs:
       # rather than relying on whatever version the runner's Node image ships.
       - run: npm install -g npm@latest
 
-      # No package-lock.json is tracked in this repo (only the plugin's
-      # own runtime deps matter, and those are all externals resolved from
-      # the running Tabby app) - `npm ci` would fail without a lockfile.
-      - run: npm install
+      # `package-lock.json` is committed so the publish build is reproducible.
+      - run: npm ci
+
+      # The packaging guard packs the plugin, installs the tarball in an empty
+      # folder, and fails if it resolves more than the plugin itself. This is
+      # the install contract Tabby's arborist reify relies on.
+      - run: npm run build
+      - run: npm run check:package
 
       # `prepublishOnly` runs the webpack build automatically. No NODE_AUTH_TOKEN
       # needed - npm authenticates via GitHub's OIDC token once this package's
